@@ -16,9 +16,15 @@ Semua: 9:16, 1080×1920, H.264 + AAC, 30 fps. Bunyi sintetik (ganti dengan audio
 | 10 | `10_Campur_Rutin_Kulit.mp4` | Semua produk | Campur-campur rutin kulit | 13.2 s | 10.9 MB | Montaj, ada saat klip diulang |
 
 ## Struktur folder
-- `01_FINAL_10_VIDEO/` video untuk disiarkan
-- `02_STORYBOARD/` storyboard akhir (`arkib/` = versi lama)
-- `03_ARKIB/video_draf_lama/` draf lama (jangan siar)
+- `01_FINAL_10_VIDEO/` video untuk disiarkan (kelompok 3)
+- `02_STORYBOARD/` `galeri_semua_video.pdf/.html` (gallery 28 video), `storyboard_10_video_siap` (final), `arkib/` (versi lama)
+- `03_ARKIB/kelompok1_15_video_awal_10s/` 15 draf awal 10 s (jangan siar)
+- `03_ARKIB/kelompok2_ujian_PRO_video01/` 3 versi ujian Video 01 (jangan siar)
+
+## Kronologi semua video (28)
+1. Kelompok 1: 15 draf awal Hydra Fresh, 10 s setiap satu
+2. Kelompok 2: 3 versi ujian gaya PRO (Video 01)
+3. Kelompok 3: 10 video FINAL (jadual di atas)
 
 ## Belum ada
 - Caption, hashtag, pautan jualan, harga/promo
