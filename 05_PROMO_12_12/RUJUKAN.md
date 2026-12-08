@@ -25,3 +25,8 @@ Jika perlu harga/produk promo daripada E-Katalog, minta versi lebih kecil atau s
 ## Bahan Hydra Fresh (senarai INGREDIENTS pada flyer)
 - Ada: Aloe Barbadensis Leaf Juice (aloe vera), Olea Europaea Fruit Oil (zaitun), Tocopheryl Acetate (Vitamin E), Iron Oxides (CI 77491/77492/77499).
 - Perkataan "organic" TIDAK tertulis pada flyer. Jangan guna "organic" sehingga ada sijil/bukti. Guideline: jangan overclaim.
+
+## Klip visual (Drive folder "Visual skincare", id 1Nrj2n8r5nKtYF7Mmoumz1Xx_UA1Mc2ZG dan "Visual Skincare" 1MmYx7ZVGf-7bULZzXjAN_DUdTvRhFUSP; semua kecil, boleh dimuat turun)
+- Aloe Vera (720x900, 10.8 s, ada teks "ALOE VERA"): id 1UFSfVkPBKp3YcrZkLCwcSSws5c32hGl0. Digunakan sebagai B-roll di v6.
+- Titisan serum pada kulit (5 s): id 1go1Cc-0mRU8gTLGE5RjL79OXJWSUvpXH.
+- Lain-lain: 4 klip sains kulit (sunscreen/salicylic, melasma, pigmen, sel kulit). Sumber/lesen klip belum disahkan, semak sebelum siar.
