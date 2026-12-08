@@ -21,6 +21,6 @@ Akaun: charmslela. Tetapan: Your Brand (brand_organic), muzik Commercial Music L
 
 | Tarikh | Masa (MYT) | Video | Muzik | ID Zernio |
 |---|---|---|---|---|
-| 2026-12-08 | 13:00 | V1 Protect Dahulu (Hydra Fresh) | Vlog Cute | 6b177cbf145aab1a1ad58eb3 |
-| 2026-12-08 | 21:00 | V2 Nampak Letih? Hydrate Dahulu (Serum) | vanilla flavor | 6b177cc4d996b5eaff61a6e6 |
+| 2026-12-08 | 15:00 | V1 Protect Dahulu (Hydra Fresh) | Vlog Cute | 6b177cbf145aab1a1ad58eb3 |
+| 2026-12-08 | 18:45 | V2 Nampak Letih? Hydrate Dahulu (Serum) | vanilla flavor | 6b177cc4d996b5eaff61a6e6 |
 | 2026-12-09 | 10:00 | V3 Selepas Cuci Muka, Kulit Tegang? (Cleanser) | Sunrise | 6b177cc9d996b5eaff61a716 |
