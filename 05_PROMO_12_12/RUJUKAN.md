@@ -21,3 +21,7 @@ Jika perlu harga/produk promo daripada E-Katalog, minta versi lebih kecil atau s
 - Jangan: overclaim, whitening segera, testimoni palsu, menakut-nakutkan, menghina jenama lain. "Kulit sihat bukan tentang putih."
 - Mesej teras: "Beli yang paling penting dahulu" (Protect, Correct, Repair ikut bajet). Kepercayaan, bukan paling murah/viral.
 - Fon rasmi tidak dinyatakan (dokumen guna Aptos). Draf guna Liberation Serif (tajuk) + Inter (teks). Logo emas diambil dari flyer.
+
+## Bahan Hydra Fresh (senarai INGREDIENTS pada flyer)
+- Ada: Aloe Barbadensis Leaf Juice (aloe vera), Olea Europaea Fruit Oil (zaitun), Tocopheryl Acetate (Vitamin E), Iron Oxides (CI 77491/77492/77499).
+- Perkataan "organic" TIDAK tertulis pada flyer. Jangan guna "organic" sehingga ada sijil/bukti. Guideline: jangan overclaim.
