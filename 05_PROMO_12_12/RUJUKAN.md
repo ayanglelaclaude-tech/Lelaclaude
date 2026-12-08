@@ -14,3 +14,10 @@ Jika perlu harga/produk promo daripada E-Katalog, minta versi lebih kecil atau s
 - Kupon pos: RM11, RM10, RM7 off (tiada min. belanja; sah 1 hari selepas claim).
 - Fail: `rujukan_kupon/`. Jumlah dan masa kupon boleh berubah, semak semula sebelum siar.
 - Gambar produk Hydra (poster ulasan pelanggan) di Drive folder "Charms Hydra Fresh Tinted Moisturiser SPF50+ PA ++++" (id 1Bz0LPVJgmVpUHZB9CYSeFHzyZm4ZfS4q).
+
+## DNA Charms (BRAND GUIDELINE CHARMS UPDATED V1.pdf, Drive id 1fbURlUlyOt0LTwnMbu4L92qLr2ro_Oo0, 8 MB, boleh dibaca)
+- Mood: premium, scientific, warm, minimal, elegant, professional. Visual: krim/ivori + emas, tajuk serif, ruang bersih.
+- Formula content: Hook (3s) > Problem > Thinking > Evidence > Solution > Expectation > CTA.
+- Jangan: overclaim, whitening segera, testimoni palsu, menakut-nakutkan, menghina jenama lain. "Kulit sihat bukan tentang putih."
+- Mesej teras: "Beli yang paling penting dahulu" (Protect, Correct, Repair ikut bajet). Kepercayaan, bukan paling murah/viral.
+- Fon rasmi tidak dinyatakan (dokumen guna Aptos). Draf guna Liberation Serif (tajuk) + Inter (teks). Logo emas diambil dari flyer.
