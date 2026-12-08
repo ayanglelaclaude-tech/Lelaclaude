@@ -7,3 +7,10 @@
 | Folder "Kelas mommy" (video mentah) | 1bZm0ZyPoVPmjxWgcriQqWsavkMg1Uz_A | Belum ditonton. |
 
 Jika perlu harga/produk promo daripada E-Katalog, minta versi lebih kecil atau senarai harga.
+
+## Kupon TikTok Shop "12.12 Champion Sale" (tangkapan skrin dari pengguna)
+- Nama jualan: **12.12 Champion Sale** (maksud "Champs 12 yen sale").
+- Kupon diskaun, limited-time, tiada min. belanja, maks RM120 off: **10%** (BB Cushion 8XHA), **5%** (set serum + krim "Healthy, Radiant & Youthful"), **5%** (Multifunctional Daily Skincare / Hydra), **5%** (3X Active Ingredients / serum).
+- Kupon pos: RM11, RM10, RM7 off (tiada min. belanja; sah 1 hari selepas claim).
+- Fail: `rujukan_kupon/`. Jumlah dan masa kupon boleh berubah, semak semula sebelum siar.
+- Gambar produk Hydra (poster ulasan pelanggan) di Drive folder "Charms Hydra Fresh Tinted Moisturiser SPF50+ PA ++++" (id 1Bz0LPVJgmVpUHZB9CYSeFHzyZm4ZfS4q).
