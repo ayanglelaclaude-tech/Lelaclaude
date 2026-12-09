@@ -30,3 +30,11 @@ Jika perlu harga/produk promo daripada E-Katalog, minta versi lebih kecil atau s
 - Aloe Vera (720x900, 10.8 s, ada teks "ALOE VERA"): id 1UFSfVkPBKp3YcrZkLCwcSSws5c32hGl0. Digunakan sebagai B-roll di v6.
 - Titisan serum pada kulit (5 s): id 1go1Cc-0mRU8gTLGE5RjL79OXJWSUvpXH.
 - Lain-lain: 4 klip sains kulit (sunscreen/salicylic, melasma, pigmen, sel kulit). Sumber/lesen klip belum disahkan, semak sebelum siar.
+
+## Poster promo (Drive folder "Promo 12.12", id 1fnRGyEAFJibke0PjrmutIt8ZIc0jEKSi, dikongsi oleh syirahussin)
+- 7 poster "YEAR END SALE, 1 December - While Stocks Last" (BUKAN tajuk "12.12 Champion Sale"). Sahkan sama ada tawaran masih sah pada 12.12 dan di TikTok Shop.
+- Hydra Fresh: Beli 2 Percuma 1 Hydra Fresh Tinted Moisturiser SPF50+ PA++++ 5gm.
+- Intelligence Serum: Beli 2 Percuma 1 Advance Night Spa 5gm.
+- Advance Night Spa: Beli 2 Percuma 1 Advance Night Spa 5gm.
+- Starglow Fairy Scrub (hadiah): Buy More Save More, untuk BB Cushion/Cream Powder/foundation jar dan Ceramide Cleanser.
+- Tidak diketahui sama ada tawaran boleh digabung dengan kupon TikTok Shop (5-10%, maks RM120).
