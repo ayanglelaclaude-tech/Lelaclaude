@@ -16,3 +16,11 @@
 - Tawaran poster tertulis "Year End Sale, 1 Disember, While Stocks Last". Sahkan masih sah pada 12.12.
 - "Harga jimat": jangan sebut nombor/diskaun yang tak disahkan.
 - Poster serum: Beli 2 Percuma 1 Advance Night Spa 5gm (bukan serum percuma).
+
+## Versi 2 skrip (dari pengguna, 11 Dis)
+"Hari ni promo Charms masih lagi berlangsung. Beli 2 Hydra percuma 1 Hydra Fresh Tinted Moisturizer 5 gram. Beli 2 Evernet Spa percuma 1 ..." (ayat terakhir terputus)
+
+- Pengesahan pengguna: promo masih berlangsung hari ini, jadi tawaran Beli 2 Percuma 1 pada poster sah.
+- "Evernet Spa" ditafsir sebagai **Advance Night Spa** (perlu disahkan).
+- Kapsyen pembuka dalam video ditukar kepada "Promo masih berlangsung" supaya sepadan dengan ayat.
+- Ayat penutup (serum, scrub, foundation, cushion, live/bakul kuning, Jom y'all) tidak ada dalam versi ini; tunggu pengesahan.
