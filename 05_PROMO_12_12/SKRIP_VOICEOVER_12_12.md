@@ -24,3 +24,16 @@
 - "Evernet Spa" ditafsir sebagai **Advance Night Spa** (perlu disahkan).
 - Kapsyen pembuka dalam video ditukar kepada "Promo masih berlangsung" supaya sepadan dengan ayat.
 - Ayat penutup (serum, scrub, foundation, cushion, live/bakul kuning, Jom y'all) tidak ada dalam versi ini; tunggu pengesahan.
+
+## Versi 3 skrip (dibetulkan, 11 Dis) - menunggu pengesahan akhir
+Teks asal pengguna (dikte, ada salah dengar): "Hari ni promo Champs 2012 sediaan sale masih lagi berlangsung. Beli 2 Hydra percuma 1 Hydra fresh 5 gram. Beli 2 Evernight Smart percuma Evernight Smart 5 gram. Serum Scrub Foundation Cushion beli 2 percuma. Tak ada percuma, salah."
+
+Tafsiran:
+- "Champs 2012 sediaan sale" = Charms 12.12 Champion Sale
+- "Evernight Smart" = Advance Night Spa
+- Serum, scrub, foundation, cushion: TIADA "percuma". Ayat "beli 2 percuma" untuk produk-produk ini adalah SALAH dan dibuang.
+
+Cadangan ayat (poster serum/scrub/foundation/cushion ialah "Buy More Save More"):
+"Hari ni promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 1 Hydra Fresh 5 gram. Beli 2 Advance Night Spa, percuma 1 Advance Night Spa 5 gram. Serum, scrub, foundation, cushion pun ada, beli lebih jimat lebih."
+
+Belum disahkan: poster Intelligence Serum tertulis "Beli 2 Percuma 1 Advance Night Spa 5gm". Patut disebut atau tidak?
