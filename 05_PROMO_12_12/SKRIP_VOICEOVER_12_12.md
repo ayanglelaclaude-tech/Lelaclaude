@@ -54,3 +54,8 @@ Belum disahkan: poster Intelligence Serum tertulis "Beli 2 Percuma 1 Advance Nig
 | Penutup | Kad 12.12 Champion Sale, 24.6-26.1s |
 
 Perlu disahkan: (1) Night Spa: poster tertulis "Beli 2 Percuma 1", suara kata "beli 15 gram dapat percuma 5 gram"; (2) "barcode" atau "bakul kuning"?
+
+## Pengesahan (11 Dis)
+- Night Spa: **Beli 2 (15 gram), dapat percuma 5 gram**. Sepadan dengan poster "Beli 2 Percuma 1 Advance Night Spa 5gm".
+- Ayat VO yang betul: "Beli 2 Advance Night Spa 15 gram, dapat percuma 5 gram."
+- Belum disahkan: "barcode" atau "bakul kuning".
