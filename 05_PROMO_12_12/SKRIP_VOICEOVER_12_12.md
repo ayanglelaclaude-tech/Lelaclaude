@@ -59,3 +59,9 @@ Perlu disahkan: (1) Night Spa: poster tertulis "Beli 2 Percuma 1", suara kata "b
 - Night Spa: **Beli 2 (15 gram), dapat percuma 5 gram**. Sepadan dengan poster "Beli 2 Percuma 1 Advance Night Spa 5gm".
 - Ayat VO yang betul: "Beli 2 Advance Night Spa 15 gram, dapat percuma 5 gram."
 - Belum disahkan: "barcode" atau "bakul kuning".
+
+## Pindaan (11 Dis, dikte; tafsiran perlu disahkan)
+Teks asal: "Seramai dan sepun sama, beli 2 lagi jimat, harga runtuh."
+Tafsiran: "**Foundation dan Cushion sama**, beli 2 lagi jimat, harga runtuh."
+- Foundation + cushion digabung dalam satu ayat; dua poster (foundation jar, cushion) keluar berturutan.
+- "Harga runtuh" ialah slogan jualan. Guideline Charms melarang overclaim: gunakan hanya jika penjimatan memang benar. Tiada nombor/peratus disebut.
