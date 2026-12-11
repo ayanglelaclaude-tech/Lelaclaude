@@ -37,3 +37,20 @@ Cadangan ayat (poster serum/scrub/foundation/cushion ialah "Buy More Save More")
 "Hari ni promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 1 Hydra Fresh 5 gram. Beli 2 Advance Night Spa, percuma 1 Advance Night Spa 5 gram. Serum, scrub, foundation, cushion pun ada, beli lebih jimat lebih."
 
 Belum disahkan: poster Intelligence Serum tertulis "Beli 2 Percuma 1 Advance Night Spa 5gm". Patut disebut atau tidak?
+
+## Versi 4 skrip (terkini, 11 Dis, dari pengguna; dikte, perkataan salah dengar dibetulkan)
+"Promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 5 gram tau. Beli Advance Night Spa 15 gram, dapat percuma 5 gram juga. Serum beli 2, dapat percuma 5 gram Advance Night Spa. Scrub beli 3 lagi jimat. Foundation beli 2 lagi jimat. Cushion beli 2 lagi jimat. Jom masuk live kita ataupun tengok dekat [barcode/bakul kuning?] kita sekarang."
+
+| Ayat | Visual (draf v11, masa anggaran) |
+|---|---|
+| Promo masih berlangsung | Klip (senyap) + kapsyen, 0-3.0s |
+| Beli 2 Hydra percuma 5 gram | Poster Hydra, 3.0-5.8s |
+| Beli Advance Night Spa 15 gram dapat percuma 5 gram | Poster Night Spa, 5.8-9.8s |
+| Serum beli 2 percuma 5 gram Advance Night Spa | Poster Serum, 9.8-13.4s |
+| Scrub beli 3 lagi jimat | Poster Scrub, 13.4-15.8s |
+| Foundation beli 2 lagi jimat | Poster foundation jar, 15.8-18.2s |
+| Cushion beli 2 lagi jimat | Poster cushion, 18.2-20.6s |
+| Jom masuk live / tengok | Kad "Jom masuk LIVE kami / Tengok di TikTok Shop", 20.6-24.6s |
+| Penutup | Kad 12.12 Champion Sale, 24.6-26.1s |
+
+Perlu disahkan: (1) Night Spa: poster tertulis "Beli 2 Percuma 1", suara kata "beli 15 gram dapat percuma 5 gram"; (2) "barcode" atau "bakul kuning"?
