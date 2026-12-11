@@ -65,3 +65,11 @@ Teks asal: "Seramai dan sepun sama, beli 2 lagi jimat, harga runtuh."
 Tafsiran: "**Foundation dan Cushion sama**, beli 2 lagi jimat, harga runtuh."
 - Foundation + cushion digabung dalam satu ayat; dua poster (foundation jar, cushion) keluar berturutan.
 - "Harga runtuh" ialah slogan jualan. Guideline Charms melarang overclaim: gunakan hanya jika penjimatan memang benar. Tiada nombor/peratus disebut.
+
+## Versi 5 skrip (terkini, 11 Dis)
+Tambahan: "Gentle cleanser beli 2 pun lagi jimat." (Ceramide Hybrid Gentle Cleanser, poster Buy More Save More)
+Penutup: "Jom masuk live kita sekarang ataupun dapatkan dekat bakul kuning kita." ("bar aku kuning" dikte = bakul kuning)
+
+> Promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 5 gram tau. Beli 2 Advance Night Spa 15 gram, dapat percuma 5 gram juga. Serum beli 2, dapat percuma 5 gram Advance Night Spa. Scrub beli 3 lagi jimat. Foundation dan Cushion sama, beli 2 lagi jimat, harga runtuh. Gentle cleanser beli 2 pun lagi jimat. Jom masuk live kita sekarang ataupun dapatkan dekat bakul kuning kita.
+
+Draf video: VIDEO_VO_12_12_v12_draf_tempo.mp4 (poster cleanser selepas cushion; kad penutup "Jom masuk LIVE / Dapatkan di bakul kuning").
