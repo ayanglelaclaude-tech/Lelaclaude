@@ -73,3 +73,11 @@ Penutup: "Jom masuk live kita sekarang ataupun dapatkan dekat bakul kuning kita.
 > Promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 5 gram tau. Beli 2 Advance Night Spa 15 gram, dapat percuma 5 gram juga. Serum beli 2, dapat percuma 5 gram Advance Night Spa. Scrub beli 3 lagi jimat. Foundation dan Cushion sama, beli 2 lagi jimat, harga runtuh. Gentle cleanser beli 2 pun lagi jimat. Jom masuk live kita sekarang ataupun dapatkan dekat bakul kuning kita.
 
 Draf video: VIDEO_VO_12_12_v12_draf_tempo.mp4 (poster cleanser selepas cushion; kad penutup "Jom masuk LIVE / Dapatkan di bakul kuning").
+
+## Versi 6 skrip (terkini, 11 Dis) - pengesahan pengguna
+"Cushion beli 2 lagi jimat. Foundation pun beli 2 lagi jimat." (dua ayat berasingan; "Foundation dan Cushion" disahkan)
+Urutan visual: cushion dahulu, kemudian foundation jar. "Harga runtuh" tidak disebut dalam versi ini (pilihan).
+
+> Promo Charms 12.12 Champion Sale masih lagi berlangsung. Beli 2 Hydra, percuma 5 gram tau. Beli 2 Advance Night Spa 15 gram, dapat percuma 5 gram juga. Serum beli 2, dapat percuma 5 gram Advance Night Spa. Scrub beli 3 lagi jimat. Cushion beli 2 lagi jimat. Foundation pun beli 2 lagi jimat. Gentle cleanser beli 2 pun lagi jimat. Jom masuk live kita sekarang ataupun dapatkan dekat bakul kuning kita.
+
+Draf: VIDEO_VO_12_12_v13_draf_tempo.mp4
