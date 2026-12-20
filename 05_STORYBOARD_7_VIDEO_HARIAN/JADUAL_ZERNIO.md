@@ -1,7 +1,8 @@
 # Jadual TikTok charmslela (Zernio), waktu Malaysia (UTC+8)
 
-Tetapan semua post: Public, Content disclosure ON = "Your Brand" (brand_organic), muzik Commercial Music Library (sah untuk akaun bisnes/bakul kuning), suara asal 100.
-Volume muzik: 10 untuk video bersuara Lela (1, 5, 7); 30 untuk video senyap (2, 3, 4, 6).
+KEMAS KINI: semua post dihantar ke DRAF TikTok pada waktu di bawah (bukan auto post). Lela pilih lagu sendiri dalam TikTok sebelum siar.
+Tetapan disimpan: Public, Content disclosure "Your Brand", cover, caption. Lagu & volume tiada dalam draf.
+Cadangan volume muzik: 10 untuk video bersuara Lela (1, 5, 7); 30 untuk video senyap (2, 3, 4, 6). Lagu dalam jadual = cadangan sahaja.
 
 | Tarikh | Masa | Video | Muzik CML | Post ID |
 |---|---|---|---|---|
