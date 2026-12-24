@@ -12,13 +12,14 @@ K = {"muka1": ("01", .1), "muka2": ("01", 7.6), "muka3": ("02", .1), "sapu": ("0
      "muka7": ("06", .1), "pegang": ("01", 4.6), "jar": ("05", 4.7),
      "cuci": ("07", .1), "essence": ("08", 4.6)}
 CROP = {"cuci": "438:778:321:634", "pegang": "720:1280:180:640"}
+ESS = {"ess_botol": 0.0, "ess_titis": 10.0, "ess_tepuk": 26.0}
 CTA = "Cuba Hydra Fresh.\nKlik bakul kuning."
 V = {
  "01_Baju_Dah_Cantik": [("muka1", "Baju dah cantik.\nMuka pula macam mana?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu", "Lembap dan beri tona,\nsatu langkah."), ("muka2", CTA)],
  "02_Pilih_Baju_20_Minit": [("muka3", "Pilih baju 20 minit,\nsunscreen terus lupa?"), ("jar", "SPF50+ PA++++"), ("sapu", "Sapu dan ratakan\nsebelum keluar."), ("muka2", CTA)],
  "03_Lengan_Dah_Tutup": [("muka4", "Baju boleh tutup lengan.\nMuka, siapa nak jaga?"), ("pegang", "SPF50+ PA++++\nuntuk kegunaan harian"), ("muka5", "Iron Oxides bantu lindungi\ndaripada cahaya nampak."), ("sapu2", CTA)],
  "04_Apa_Pun_Baju": [("muka2", "Baju hitam ke putih,\nini saya pakai dulu."), ("jar", "Tona. Lembap. Lindung."), ("sapu", "Kemasan bertona\nyang kemas."), ("muka1", CTA)],
- "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("essence", "Langkah 1:\nHydrating Essence"), ("sapu2", "Langkah 2:\nHydra Fresh"), ("poster", "Combo Double Barrier"), ("muka6", "Dapatkan combonya.\nKlik bakul kuning.")],
+ "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("ess_botol", "Langkah 1:\nHydrating Essence"), ("ess_titis", "2% Nano Hyaluronic Acid\n+ Vitamin B5"), ("ess_tepuk", "Titis dan tepuk lembut,\nbantu kulit rasa lembap."), ("sapu2", "Langkah 2:\nHydra Fresh"), ("poster", "Combo Double Barrier"), ("muka6", "Dapatkan combonya.\nKlik bakul kuning.")],
  "06_Baju_Ada_Lapisan": [("muka7", "Baju ada lapisan.\nRutin pagi pun ada."), ("cuci", "Lapisan 1: Cuci"), ("essence", "Lapisan 2: Hidrasi"), ("sapu2", "Lapisan 3: Lindungi\nHydra Fresh SPF50+"), ("muka6", CTA)],
  "07_Tudung_Dah_Siap": [("muka6", "Tudung dah siap.\nMuka belum?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu2", "Sapu, ratakan, siap."), ("muka4", CTA)],
 }
@@ -55,6 +56,12 @@ for name, beats in V.items():
                 run("-loop", "1", "-framerate", "30", "-i", f"{OUT}/aset/combo_double_barrier.jpg", "-i", f"{t}/{i}.png", "-filter_complex",
                     "[0:v]split[a][b];[a]scale=1920:1920,crop=1080:1920,boxblur=30[bg];[b]scale=1080:1080[fg];[bg][fg]overlay=0:520[v];[v][1:v]overlay,format=yuv420p",
                     "-t", str(dur), "-c:v", "libx264", "-crf", "21", f"{t}/{i}.mp4")
+                parts.append(f"file '{t}/{i}.mp4'")
+                continue
+            if klip in ESS:  # rakaman essence: kelajuan asal, dah siap dicrop
+                run("-ss", str(ESS[klip]), "-t", str(dur), "-i", f"{OUT}/aset/essence_pakai.mp4", "-i", f"{t}/{i}.png", "-filter_complex",
+                    "[0:v]scale=1080:1920:flags=lanczos,fps=30[v];[v][1:v]overlay,format=yuv420p",
+                    "-an", "-t", str(dur), "-c:v", "libx264", "-crf", "21", f"{t}/{i}.mp4")
                 parts.append(f"file '{t}/{i}.mp4'")
                 continue
             src, start = K[klip]
