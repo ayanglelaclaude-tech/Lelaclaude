@@ -18,7 +18,7 @@ V = {
  "02_Pilih_Baju_20_Minit": [("muka3", "Pilih baju 20 minit,\nsunscreen terus lupa?"), ("jar", "SPF50+ PA++++"), ("sapu", "Sapu dan ratakan\nsebelum keluar."), ("muka2", CTA)],
  "03_Lengan_Dah_Tutup": [("muka4", "Baju boleh tutup lengan.\nMuka, siapa nak jaga?"), ("pegang", "SPF50+ PA++++\nuntuk kegunaan harian"), ("muka5", "Iron Oxides bantu lindungi\ndaripada cahaya nampak."), ("sapu2", CTA)],
  "04_Apa_Pun_Baju": [("muka2", "Baju hitam ke putih,\nini saya pakai dulu."), ("jar", "Tona. Lembap. Lindung."), ("sapu", "Kemasan bertona\nyang kemas."), ("muka1", CTA)],
- "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("pegang", "Pelembap bertona\ndengan Vitamin E"), ("sapu2", "Sapu secukupnya,\nratakan."), ("muka6", CTA)],
+ "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("essence", "Langkah 1:\nHydrating Essence"), ("sapu2", "Langkah 2:\nHydra Fresh"), ("poster", "Combo Double Barrier"), ("muka6", "Dapatkan combonya.\nKlik bakul kuning.")],
  "06_Baju_Ada_Lapisan": [("muka7", "Baju ada lapisan.\nRutin pagi pun ada."), ("cuci", "Lapisan 1: Cuci"), ("essence", "Lapisan 2: Hidrasi"), ("sapu2", "Lapisan 3: Lindungi\nHydra Fresh SPF50+"), ("muka6", CTA)],
  "07_Tudung_Dah_Siap": [("muka6", "Tudung dah siap.\nMuka belum?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu2", "Sapu, ratakan, siap."), ("muka4", CTA)],
 }
@@ -49,8 +49,15 @@ for name, beats in V.items():
     with tempfile.TemporaryDirectory() as t:
         parts = []
         for i, (klip, text) in enumerate(beats):
-            src, start = K[klip]; dur = 3.0 if i == 0 else 2.8
+            dur = 3.0 if i == 0 else 2.8
             kad(text, i == 0, f"{t}/{i}.png")
+            if klip == "poster":  # poster rasmi di tengah, latar kabur
+                run("-loop", "1", "-framerate", "30", "-i", f"{OUT}/aset/combo_double_barrier.jpg", "-i", f"{t}/{i}.png", "-filter_complex",
+                    "[0:v]split[a][b];[a]scale=1920:1920,crop=1080:1920,boxblur=30[bg];[b]scale=1080:1080[fg];[bg][fg]overlay=0:520[v];[v][1:v]overlay,format=yuv420p",
+                    "-t", str(dur), "-c:v", "libx264", "-crf", "21", f"{t}/{i}.mp4")
+                parts.append(f"file '{t}/{i}.mp4'")
+                continue
+            src, start = K[klip]
             # buang 30% atas (teks lama), besarkan semula ke 1080x1920; 1.3s klip diperlahankan
             take = 1.3; slow = dur / take
             run("-ss", str(start), "-t", str(take), "-i", files[src], "-i", f"{t}/{i}.png", "-filter_complex",
