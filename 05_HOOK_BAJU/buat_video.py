@@ -14,14 +14,19 @@ K = {"muka1": ("01", .1), "muka2": ("01", 7.6), "muka3": ("02", .1), "sapu": ("0
 CROP = {"cuci": "438:778:321:634", "pegang": "720:1280:180:640"}
 CTA = "Cuba Hydra Fresh.\nKlik bakul kuning."
 V = {
- "01_Baju_Dah_Cantik": [("muka1", "Baju dah cantik.\nMuka pula macam mana?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu", "Lembap dan beri tona,\nsatu langkah."), ("muka6", CTA)],
- "02_Pilih_Baju_20_Minit": [("muka3", "Pilih baju 20 minit,\nsunscreen terus lupa?"), ("jar", "SPF50+ PA++++"), ("sapu2", "Sapu dan ratakan\nsebelum keluar."), ("muka2", CTA)],
- "03_Lengan_Dah_Tutup": [("muka4", "Baju boleh tutup lengan.\nMuka, siapa nak jaga?"), ("pegang", "SPF50+ PA++++\nuntuk kegunaan harian"), ("muka5", "Iron Oxides bantu lindungi\ndaripada cahaya nampak."), ("muka1", CTA)],
- "04_Apa_Pun_Baju": [("muka2", "Baju hitam ke putih,\nini saya pakai dulu."), ("jar", "Tona. Lembap. Lindung."), ("sapu", "Kemasan bertona\nyang kemas."), ("muka4", CTA)],
- "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("pegang", "Pelembap bertona\ndengan Vitamin E"), ("sapu2", "Sapu secukupnya,\nratakan."), ("muka3", CTA)],
- "06_Baju_Ada_Lapisan": [("muka7", "Baju ada lapisan.\nRutin pagi pun ada."), ("cuci", "Lapisan 1: Cuci"), ("essence", "Lapisan 2: Hidrasi"), ("sapu", "Lapisan 3: Lindungi\nHydra Fresh SPF50+"), ("muka6", CTA)],
- "07_Tudung_Dah_Siap": [("muka6", "Tudung dah siap.\nMuka belum?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu2", "Sapu, ratakan, siap."), ("muka2", CTA)],
+ "01_Baju_Dah_Cantik": [("muka1", "Baju dah cantik.\nMuka pula macam mana?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu", "Lembap dan beri tona,\nsatu langkah."), ("muka2", CTA)],
+ "02_Pilih_Baju_20_Minit": [("muka3", "Pilih baju 20 minit,\nsunscreen terus lupa?"), ("jar", "SPF50+ PA++++"), ("sapu", "Sapu dan ratakan\nsebelum keluar."), ("muka2", CTA)],
+ "03_Lengan_Dah_Tutup": [("muka4", "Baju boleh tutup lengan.\nMuka, siapa nak jaga?"), ("pegang", "SPF50+ PA++++\nuntuk kegunaan harian"), ("muka5", "Iron Oxides bantu lindungi\ndaripada cahaya nampak."), ("sapu2", CTA)],
+ "04_Apa_Pun_Baju": [("muka2", "Baju hitam ke putih,\nini saya pakai dulu."), ("jar", "Tona. Lembap. Lindung."), ("sapu", "Kemasan bertona\nyang kemas."), ("muka1", CTA)],
+ "05_OOTD_Kulit_Kering": [("muka5", "OOTD dah siap,\ntapi kulit rasa kering?"), ("pegang", "Pelembap bertona\ndengan Vitamin E"), ("sapu2", "Sapu secukupnya,\nratakan."), ("muka6", CTA)],
+ "06_Baju_Ada_Lapisan": [("muka7", "Baju ada lapisan.\nRutin pagi pun ada."), ("cuci", "Lapisan 1: Cuci"), ("essence", "Lapisan 2: Hidrasi"), ("sapu2", "Lapisan 3: Lindungi\nHydra Fresh SPF50+"), ("muka6", CTA)],
+ "07_Tudung_Dah_Siap": [("muka6", "Tudung dah siap.\nMuka belum?"), ("pegang", "Hydra Fresh\nTinted Moisturiser"), ("sapu2", "Sapu, ratakan, siap."), ("muka4", CTA)],
 }
+
+# satu video satu warna tudung
+BIRU, HIJAU = {"muka1", "muka2", "muka3", "sapu"}, {"muka4", "muka5", "muka6", "muka7", "sapu2"}
+for n, b in V.items():
+    assert not ({k for k, _ in b} & BIRU and {k for k, _ in b} & HIJAU), n
 
 def kad(text, hook, path):
     im = Image.new("RGBA", (1080, 1920)); d = ImageDraw.Draw(im)
