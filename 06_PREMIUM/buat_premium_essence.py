@@ -31,7 +31,7 @@ def bahan(t, k):
     im = debu(t)
     jar(im, 560, 250 + 14 * k, t, sweep=(t - .5) / 1.0)
     for i, (a, b) in enumerate([("2% Nano HA", "Hyaluronic Acid"), ("Vitamin B5", "bantu kekalkan kelembapan"),
-                                ("Vegan", "& cruelty free")]):
+                                ("Vegan", "dan bebas ujian haiwan")]):
         p, y = (t - .15 - i * .35) / .45, 1080 + i * 220
         teks(im, a, y, serif(86), GOLD, p); teks(im, b, y + 82, sans(38), CREAM, p)
     return im
@@ -58,7 +58,7 @@ with tempfile.TemporaryDirectory() as tmp:
     P.render([(hero, 3.2),
               (P.babak_ciri("KENALI", "Essence", "Concentrated Hydrating Essence", c[4]), 2.4),
               (P.babak_ciri("BAHAN", "Nano HA", "2% Nano Hyaluronic Acid", c[5]), 2.4),
-              (P.babak_ciri("01", "Titis", "Beberapa titik pada muka", c[1]), 2.8),
+              (P.babak_ciri("01", "Titis", "Beberapa titis pada muka", c[1]), 2.8),
               (P.babak_ciri("02", "Tepuk", "Tepuk lembut sampai menyerap", c[2]), 2.8),
               (P.babak_ciri("SIAP", "Lembap", "Kulit rasa segar dan selesa.", c[3]), 2.0),
               (P.babak_ciri("LENGKAP", "Rutin", "Jadikan sebahagian rutin harian.", c[6]), 2.2),

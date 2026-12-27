@@ -1,5 +1,5 @@
 """Video premium Hydra Fresh Tinted Moisturiser (9:16), dirender bingkai demi bingkai."""
-import os, subprocess, tempfile, glob, random, math
+import os, subprocess, tempfile, glob, random, math, struct, wave
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A, OUT = f"{ROOT}/06_PREMIUM/aset", f"{ROOT}/06_PREMIUM/Hydra_Premium_02.mp4"
@@ -25,6 +25,10 @@ random.seed(7)
 DUST = [(random.random() * W, random.random() * H, random.uniform(1.5, 4.5), random.uniform(12, 45), random.random() * 6) for _ in range(70)]
 
 def debu(t):
+    """Lapisan kandungan lutsinar. Latar dan debu emas ditambah semasa render."""
+    return Image.new("RGBA", (W, H))
+
+def latar_debu(t):
     im = BG.copy().convert("RGBA"); l = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(l)
     for x, y, r, v, p in DUST:
         yy = (y - v * t) % H; a = int(60 + 70 * math.sin(t * 2 + p))
@@ -115,7 +119,7 @@ def babak_ciri(no, tajuk, baris, frames):
 def babak_bukti(t, k):
     im = debu(t)
     jar(im, 560, 560 + 30 * k, t, sweep=(t - .5) / 1.0)
-    for i, (a, b) in enumerate([("Halal", "diiktiraf"), ("Diuji", "secara dermatologi"), ("Pingat Emas", "RISE 2023")]):
+    for i, (a, b) in enumerate([("Halal", "diperakui"), ("Diuji", "secara dermatologi"), ("Pingat Emas", "RISE 2023")]):
         p, y = (t - .15 - i * .35) / .45, 1040 + i * 230
         teks(im, a, y, serif(88), GOLD, p); teks(im, b, y + 82, sans(38), CREAM, p)
     return im
@@ -133,18 +137,52 @@ def babak_akhir(t, k):
         teks(im, "Klik bakul kuning", 1520, sans(48, "Bold"), (52, 10, 20), (t - 1.1) / .3)
     return im
 
+def zon_selamat(fg, t):
+    """Kecilkan kandungan supaya berada dalam zon selamat TikTok/Reels (x 95-916, y 232-1437)."""
+    k = .76; c = fg.crop((0, 165, W, 1750)).resize((int(W * k), int(1585 * k)), Image.LANCZOS)
+    out = latar_debu(t); out.alpha_composite(c, (95, 232)); return out.convert("RGB")
+
+def bunyi(BABAK, path):
+    """Bunyi efek disintesis sendiri: whoosh peralihan, pop teks, chime pada ajakan beli."""
+    sr = 44100; total = sum(d for _, d in BABAK); buf = [0.0] * int(sr * total); rnd = random.Random(1)
+    def add(at, dur, fn, vol):
+        i0 = int(at * sr)
+        for n in range(int(dur * sr)):
+            if 0 <= i0 + n < len(buf): buf[i0 + n] += vol * fn(n / sr)
+    def nota(hz, decay): return lambda t: math.sin(2 * math.pi * hz * t) * math.exp(-t * decay) * min(1, t * 200)
+    def pop(at): add(at, .15, lambda t: math.sin(2 * math.pi * (420 * t + 2200 * t * t)) * math.exp(-t * 28), .35)
+    at = 0
+    for i, (_, dur) in enumerate(BABAK):
+        if i:
+            last = [0.0]
+            def whoosh(t):
+                last[0] += (.03 + 1.4 * t) * (rnd.uniform(-1, 1) - last[0]); return last[0] * math.sin(math.pi * t / .35) ** 2
+            add(at - .12, .35, whoosh, .5)
+        pop(at + .22)
+        if i == len(BABAK) - 1:
+            for j, hz in enumerate((1046.5, 1318.5, 1568, 2093)): add(at + .15 + j * .09, 1.1, nota(hz, 3.5), .15)
+            pop(at + 1.1); add(at + 1.2, .9, nota(1318.5, 5), .2)
+        at += dur
+    with wave.open(path, "wb") as f:
+        f.setnchannels(1); f.setsampwidth(2); f.setframerate(sr)
+        f.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, v)) * 30000)) for v in buf))
+
 def render(BABAK, OUT):
     total = sum(d for _, d in BABAK)
+    wav = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name; bunyi(BABAK, wav)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
         "-r", str(FPS), "-i", "-", "-stream_loop", "-1", "-i", glob.glob(f"{ROOT}/01_FINAL_10_VIDEO/01_*.mp4")[0],
-        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
-        "-af", f"afade=t=out:st={total-0.8:.2f}:d=0.8", "-t", f"{total:.2f}", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+        "-i", wav, "-filter_complex",
+        f"[1:a]volume=0.35[m];[m][2:a]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-2,alimiter=limit=0.6:level=false,afade=t=out:st={total-0.8:.2f}:d=0.8[a]",
+        "-map", "0:v", "-map", "[a]", "-ar", "44100", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
+        "-t", f"{total:.2f}", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     prev = None
     for n, (fn, dur) in enumerate(BABAK):
         N = round(dur * FPS)
         for i in range(N):
             t = i / FPS
-            im = fn(t, i / N).convert("RGB")
+            fg = fn(t, i / N)
+            im = zon_selamat(fg, t)
             if prev is not None and i < 10:  # peralihan: larut dengan kilat emas
                 im = Image.blend(prev, im, (i + 1) / 10)
                 im = Image.blend(im, Image.new("RGB", (W, H), GOLD), .35 * math.sin(math.pi * (i + 1) / 11))
@@ -152,6 +190,7 @@ def render(BABAK, OUT):
         prev = im
     enc.stdin.close()
     assert enc.wait() == 0
+    os.remove(wav)
     print(OUT, total)
 
 if __name__ == "__main__":
@@ -161,7 +200,7 @@ if __name__ == "__main__":
             os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", start, take))
         BABAK = [(babak_hero, 3.2),
                  (babak_ciri("01", "Lembap", "Diperkaya Vitamin E", c[0]), 2.6),
-                 (babak_ciri("02", "Tona", "Kemasan bertona yang kemas", c[1]), 2.8),
+                 (babak_ciri("02", "Tona", "Rupa bertona yang kemas", c[1]), 2.8),
                  (babak_ciri("03", "Lindung", "SPF50+ PA++++  ·  Iron Oxides", c[2]), 2.8),
                  (babak_ciri("SIAP", "Segar", "Sapu, ratakan, terus keluar.", c[3]), 2.0),
                  (babak_bukti, 2.4), (babak_akhir, 3.2)]

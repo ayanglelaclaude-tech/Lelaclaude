@@ -30,7 +30,7 @@ def gambar(im, y, width, k):
 
 def hero(t, k):
     im = debu(t)
-    gambar(im, 700 + int((1 - ease(t / 1.2)) * 120), 1080, k)
+    gambar(im, 690 + int((1 - ease(t / 1.2)) * 60), 940, k)
     teks(im, "ADVANCE NIGHT SPA", 270, sans(38, "SemiBold"), GOLD, t / .5, spacing=11)
     teks(im, "Malam ni,", 430, serif(128), CREAM, (t - .25) / .5)
     teks(im, "kulit pun rehat.", 585, serif(112, 500, True), GOLD, (t - .8) / .5)

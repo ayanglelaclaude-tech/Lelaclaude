@@ -1,5 +1,5 @@
 """Video premium Combo Double Barrier: Hydrating Essence + Hydra Fresh."""
-import glob, os, subprocess, tempfile
+import glob, os, subprocess, sys, tempfile
 from PIL import Image
 import buat_premium as P
 from buat_premium import teks, jar, debu, ease, serif, sans, GOLD, CREAM
@@ -49,16 +49,17 @@ def akhir(t, k):
         teks(im, "Klik bakul kuning", 1530, sans(48, "Bold"), (52, 10, 20), (t - 1.1) / .3)
     return im
 
-ESS, HYD = f"{P.ROOT}/05_HOOK_BAJU/aset/essence_pakai.mp4", f"{P.A}/apply_hydra_v2.mp4"
+# footage produk yang belum digunakan dalam video lain (banner promo dipotong keluar)
+ESS, HYD = sys.argv[1], sys.argv[2]
 with tempfile.TemporaryDirectory() as tmp:
     c = []
-    for i, args in enumerate([(ESS, 20.0, 2.8, "crop=476:653:0:193,"), (ESS, 26.2, 2.8, "crop=476:653:0:193,"),
-                              (HYD, 1.8, 2.8), (HYD, 4.8, 2.8), (HYD, 12.65, .8)]):
+    bawah = f"crop=iw:ih*0.6:0:ih*0.4,scale=-2:{P.AH}:flags=lanczos,crop={P.AW}:{P.AH},"
+    muka = "crop=1080:1482:0:300,"
+    for i, args in enumerate([(ESS, 1.0, 2.6, bawah), (ESS, 30.0, 2.4, bawah), (HYD, 2.0, 2.6, muka), (HYD, 35.0, 2.4, muka)]):
         os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", *args))
     P.render([(hero, 3.2),
-              (P.babak_ciri("LANGKAH 1", "Titis", "Hydrating Essence", c[0]), 2.6),
-              (P.babak_ciri("LANGKAH 1", "Tepuk", "Tepuk lembut sampai menyerap", c[1]), 2.4),
-              (P.babak_ciri("LANGKAH 2", "Sapu", "Hydra Fresh Tinted Moisturiser", c[2]), 2.6),
-              (P.babak_ciri("LANGKAH 2", "Ratakan", "Kemasan bertona yang kemas", c[3]), 2.4),
-              (P.babak_ciri("SIAP", "Segar", "Kulit rasa lembap dan selesa.", c[4]), 2.0),
+              (P.babak_ciri("LANGKAH 1", "Essence", "Concentrated Hydrating Essence", c[0]), 2.6),
+              (P.babak_ciri("LANGKAH 1", "Hidrasi", "2% Nano Hyaluronic Acid", c[1]), 2.4),
+              (P.babak_ciri("LANGKAH 2", "Hydra Fresh", "Pelembap berwarna", c[2]), 2.6),
+              (P.babak_ciri("LANGKAH 2", "Lindung", "SPF50+ PA++++", c[3]), 2.4),
               (isi, 2.8), (akhir, 3.2)], OUT)
