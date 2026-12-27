@@ -2,7 +2,7 @@
 import os, subprocess, tempfile, glob, random, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhance
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-A, OUT = f"{ROOT}/06_PREMIUM/aset", f"{ROOT}/06_PREMIUM/Hydra_Premium_01.mp4"
+A, OUT = f"{ROOT}/06_PREMIUM/aset", f"{ROOT}/06_PREMIUM/Hydra_Premium_02.mp4"
 W, H, FPS = 1080, 1920, 30
 GOLD, CREAM = (232, 196, 126), (250, 241, 228)
 SANS = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
@@ -88,7 +88,7 @@ def bingkai(im, frame, k):
     im.paste(Image.new("RGB", (W, H), GOLD), (0, 0), RING)
 
 def klip(folder, start, take):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(take), "-i", f"{A}/apply_hydra.mp4", "-vf",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(take), "-i", f"{A}/apply_hydra_v2.mp4", "-vf",
                     f"scale={AW}:{AH}:flags=lanczos,fps={FPS}", f"{folder}/%03d.png"], check=True)
     return [Image.open(p).convert("RGB") for p in sorted(glob.glob(f"{folder}/*.png"))]
 
@@ -135,7 +135,7 @@ def babak_akhir(t, k):
 
 with tempfile.TemporaryDirectory() as tmp:
     c = []
-    for i, (start, take) in enumerate([(1.0, 2.6), (3.9, 2.8), (7.8, 2.8), (19.8, 1.5)]):
+    for i, (start, take) in enumerate([(0.0, 2.0), (1.8, 2.8), (4.8, 2.8), (12.65, 0.8)]):
         os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", start, take))
     BABAK = [(babak_hero, 3.2),
              (babak_ciri("01", "Lembap", "Diperkaya Vitamin E", c[0]), 2.6),
