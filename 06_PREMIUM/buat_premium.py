@@ -87,11 +87,9 @@ def bingkai(im, frame, k):
     im.paste(f, (AX, AY), MASK)
     im.paste(Image.new("RGB", (W, H), GOLD), (0, 0), RING)
 
-def klip(folder, src, start, take):
-    path = glob.glob(f"{ROOT}/01_FINAL_10_VIDEO/{src}_*.mp4")[0]
-    # crop bawah 70% (buang teks lama), nisbah sama dengan bingkai
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(take), "-i", path, "-vf",
-                    f"crop=980:1344:50:576,scale={AW}:{AH}:flags=lanczos,fps={FPS}", f"{folder}/%03d.png"], check=True)
+def klip(folder, start, take):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-t", str(take), "-i", f"{A}/apply_hydra.mp4", "-vf",
+                    f"scale={AW}:{AH}:flags=lanczos,fps={FPS}", f"{folder}/%03d.png"], check=True)
     return [Image.open(p).convert("RGB") for p in sorted(glob.glob(f"{folder}/*.png"))]
 
 def babak_hero(t, k):
@@ -137,12 +135,13 @@ def babak_akhir(t, k):
 
 with tempfile.TemporaryDirectory() as tmp:
     c = []
-    for i, (src, start, take) in enumerate([("05", .1, 1.3), ("04", 4.6, 1.4), ("04", .1, 1.4)]):
-        os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", src, start, take))
+    for i, (start, take) in enumerate([(1.0, 2.6), (3.9, 2.8), (7.8, 2.8), (19.8, 1.5)]):
+        os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", start, take))
     BABAK = [(babak_hero, 3.2),
              (babak_ciri("01", "Lembap", "Diperkaya Vitamin E", c[0]), 2.6),
-             (babak_ciri("02", "Tona", "Kemasan bertona yang kemas", c[1]), 2.6),
+             (babak_ciri("02", "Tona", "Kemasan bertona yang kemas", c[1]), 2.8),
              (babak_ciri("03", "Lindung", "SPF50+ PA++++  ·  Iron Oxides", c[2]), 2.8),
+             (babak_ciri("SIAP", "Segar", "Sapu, ratakan, terus keluar.", c[3]), 2.0),
              (babak_bukti, 2.4), (babak_akhir, 3.2)]
     total = sum(d for _, d in BABAK)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
