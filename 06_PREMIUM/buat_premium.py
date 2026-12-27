@@ -133,16 +133,7 @@ def babak_akhir(t, k):
         teks(im, "Klik bakul kuning", 1520, sans(48, "Bold"), (52, 10, 20), (t - 1.1) / .3)
     return im
 
-with tempfile.TemporaryDirectory() as tmp:
-    c = []
-    for i, (start, take) in enumerate([(0.0, 2.0), (1.8, 2.8), (4.8, 2.8), (12.65, 0.8)]):
-        os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", start, take))
-    BABAK = [(babak_hero, 3.2),
-             (babak_ciri("01", "Lembap", "Diperkaya Vitamin E", c[0]), 2.6),
-             (babak_ciri("02", "Tona", "Kemasan bertona yang kemas", c[1]), 2.8),
-             (babak_ciri("03", "Lindung", "SPF50+ PA++++  ·  Iron Oxides", c[2]), 2.8),
-             (babak_ciri("SIAP", "Segar", "Sapu, ratakan, terus keluar.", c[3]), 2.0),
-             (babak_bukti, 2.4), (babak_akhir, 3.2)]
+def render(BABAK, OUT):
     total = sum(d for _, d in BABAK)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
         "-r", str(FPS), "-i", "-", "-stream_loop", "-1", "-i", glob.glob(f"{ROOT}/01_FINAL_10_VIDEO/01_*.mp4")[0],
@@ -161,4 +152,17 @@ with tempfile.TemporaryDirectory() as tmp:
         prev = im
     enc.stdin.close()
     assert enc.wait() == 0
-print(OUT, total)
+    print(OUT, total)
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        c = []
+        for i, (start, take) in enumerate([(0.0, 2.0), (1.8, 2.8), (4.8, 2.8), (12.65, 0.8)]):
+            os.mkdir(f"{tmp}/{i}"); c.append(klip(f"{tmp}/{i}", start, take))
+        BABAK = [(babak_hero, 3.2),
+                 (babak_ciri("01", "Lembap", "Diperkaya Vitamin E", c[0]), 2.6),
+                 (babak_ciri("02", "Tona", "Kemasan bertona yang kemas", c[1]), 2.8),
+                 (babak_ciri("03", "Lindung", "SPF50+ PA++++  ·  Iron Oxides", c[2]), 2.8),
+                 (babak_ciri("SIAP", "Segar", "Sapu, ratakan, terus keluar.", c[3]), 2.0),
+                 (babak_bukti, 2.4), (babak_akhir, 3.2)]
+        render(BABAK, OUT)
