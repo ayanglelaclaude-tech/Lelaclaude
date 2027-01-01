@@ -1,0 +1,13 @@
+{
+  "project": "",
+  "product": "",
+  "objective": "",
+  "template": "",
+  "stage": "01",
+  "stages": {
+    "01": "Assets received", "02": "Footage audit", "03": "Transcription completed",
+    "04": "Storyboard awaiting approval", "05": "Editing in progress", "06": "Preview ready",
+    "07": "Founder revisions", "08": "Approved", "09": "Final rendering completed"
+  },
+  "founder_approval": { "storyboard": false, "preview": false }
+}

@@ -1,0 +1,13 @@
+raw-footage/*
+reference-videos/*
+audio-library/*
+exports/*
+projects/*/source/
+projects/*/preview/
+!*/README.md
+*.mp4
+*.mov
+# Fail sulit: simpan lokal sahaja selagi repo public
+CLAUDE.md
+brand-dna/
+product-library/
