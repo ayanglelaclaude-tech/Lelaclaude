@@ -11,3 +11,8 @@ projects/*/preview/
 CLAUDE.md
 brand-dna/
 product-library/
+node_modules/
+package-lock.json
+package.json
+projects/*/
+!projects/_TEMPLATE/
